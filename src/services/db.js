@@ -36,8 +36,12 @@ const getLocalData = (key, fallback) => {
       localStorage.setItem(key, JSON.stringify(fallback));
       return fallback;
     }
-    // Automatically migrate outdated plans containing unverified claims (lockers, showers, recovery lounge, steam)
-    if (key === KEYS.PLANS && Array.isArray(parsed) && JSON.stringify(parsed).toLowerCase().match(/locker|shower|recovery lounge|steam/)) {
+    // Automatically migrate outdated plans containing unverified or multi-trainer commercial gym claims
+    if (
+      key === KEYS.PLANS &&
+      Array.isArray(parsed) &&
+      JSON.stringify(parsed).toLowerCase().match(/locker|shower|recovery lounge|steam|priority|1 free trainer consultation/)
+    ) {
       localStorage.setItem(key, JSON.stringify(fallback));
       return fallback;
     }
@@ -62,7 +66,26 @@ export const db = {
   async getPlans() {
     if (isSupabaseConfigured) {
       const { data, error } = await supabase.from("membership_plans").select("*").order("price", { ascending: true });
-      if (!error && data && data.length > 0) return data;
+      if (!error && data && data.length > 0) {
+        return data.map((plan) => {
+          if (!Array.isArray(plan.features)) return plan;
+          const hasOutdatedClaim = plan.features.some((f) =>
+            /locker|shower|recovery lounge|steam|priority|1 free trainer consultation/i.test(f)
+          );
+          if (!hasOutdatedClaim) return plan;
+          const matchingSeed = INITIAL_PLANS.find(
+            (seed) => seed.name.toLowerCase() === String(plan.name || "").toLowerCase()
+          );
+          return matchingSeed
+            ? { ...plan, features: matchingSeed.features }
+            : {
+                ...plan,
+                features: plan.features.filter(
+                  (f) => !/locker|shower|recovery lounge|steam|priority/i.test(f)
+                )
+              };
+        });
+      }
     }
     return getLocalData(KEYS.PLANS, INITIAL_PLANS);
   },

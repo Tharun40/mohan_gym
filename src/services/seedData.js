@@ -26,7 +26,7 @@ export const INITIAL_PLANS = [
       "Full Gym Floor Access",
       "Cardio & Free Weight Training",
       "Custom Diet Chart Included",
-      "1 Free Trainer Consultation",
+      "1 Trainer Consultation",
       "Progress & Form Guidance"
     ],
     popular: true,
@@ -43,7 +43,6 @@ export const INITIAL_PLANS = [
       "Full Gym Floor Access",
       "Workout + Diet Chart Included",
       "2 Personal Training Sessions",
-      "Priority Training Slot Guidance",
       "Continuous Form & Routine Reviews"
     ],
     popular: false,

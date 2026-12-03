@@ -1,17 +1,36 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Check, Sparkles, Plus, CheckCircle2 } from "lucide-react";
 import { useGymData } from "../context/GymDataContext";
-import { INITIAL_PLANS } from "../services/seedData";
+import { INITIAL_PLANS, INITIAL_ADDONS } from "../services/seedData";
 import SectionIntro from "./ui/SectionIntro";
 import { getPlanWhatsAppUrl } from "../utils/whatsapp";
 
 export default function PricingSection() {
+  const [searchParams] = useSearchParams();
   const { plans, addons } = useGymData();
-  const [selectedAddonIds, setSelectedAddonIds] = useState(["addon-admission"]);
+
+  const planParam = searchParams.get("plan");
+  const addonsParam = searchParams.get("addons");
+
+  const [selectedPlanId, setSelectedPlanId] = useState(planParam || null);
+  const [selectedAddonIds, setSelectedAddonIds] = useState(() =>
+    addonsParam !== null ? addonsParam.split(",").filter(Boolean) : ["addon-admission"]
+  );
+
+  useEffect(() => {
+    if (planParam) {
+      setSelectedPlanId(planParam);
+    }
+    if (addonsParam !== null) {
+      setSelectedAddonIds(addonsParam ? addonsParam.split(",").filter(Boolean) : []);
+    }
+  }, [planParam, addonsParam]);
 
   const planList = plans && plans.length > 0 ? plans : INITIAL_PLANS;
   const activePlans = planList.filter((p) => p.active !== false);
+  const addonList = addons && addons.length > 0 ? addons : INITIAL_ADDONS;
 
   const toggleAddon = (addonId) => {
     setSelectedAddonIds((prev) =>
@@ -19,10 +38,10 @@ export default function PricingSection() {
     );
   };
 
+  const selectedAddonsList = addonList.filter((a) => selectedAddonIds.includes(a.id));
+
   const getAddonsTotal = () => {
-    return addons
-      .filter((a) => selectedAddonIds.includes(a.id))
-      .reduce((sum, a) => sum + Number(a.price), 0);
+    return selectedAddonsList.reduce((sum, a) => sum + Number(a.price), 0);
   };
 
   return (
@@ -55,13 +74,14 @@ export default function PricingSection() {
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              {addons.map((addon) => {
+              {addonList.map((addon) => {
                 const isSelected = selectedAddonIds.includes(addon.id);
                 return (
                   <button
                     key={addon.id}
                     type="button"
                     onClick={() => toggleAddon(addon.id)}
+                    aria-pressed={isSelected}
                     className={`flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold tracking-wide transition-all ${
                       isSelected
                         ? "border-accent bg-accent/15 text-white shadow-glow"
@@ -86,6 +106,7 @@ export default function PricingSection() {
         <div className="mt-12 grid gap-8 lg:grid-cols-3 items-stretch">
           {activePlans.map((plan, index) => {
             const isPopular = plan.popular;
+            const isSelected = selectedPlanId === plan.id;
             const planPrice = Number(plan.price);
             const addonsSum = getAddonsTotal();
             const grandTotal = planPrice + addonsSum;
@@ -98,8 +119,11 @@ export default function PricingSection() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: index * 0.15 }}
                 whileHover={{ y: -6 }}
-                className={`relative flex flex-col justify-between rounded-3xl border p-8 backdrop-blur-2xl transition-all duration-300 ${
-                  isPopular
+                onClick={() => setSelectedPlanId(plan.id)}
+                className={`relative flex cursor-pointer flex-col justify-between rounded-3xl border p-8 backdrop-blur-2xl transition-all duration-300 ${
+                  isSelected
+                    ? "border-accent bg-gradient-to-b from-white/[0.08] via-white/[0.04] to-accent/[0.05] shadow-[0_20px_50px_rgba(214,255,62,0.18)] ring-2 ring-accent/60"
+                    : isPopular
                     ? "border-accent/60 bg-gradient-to-b from-white/[0.08] via-white/[0.04] to-accent/[0.05] shadow-[0_20px_50px_rgba(214,255,62,0.15)] ring-1 ring-accent/30"
                     : "border-white/10 bg-white/[0.03] shadow-glass hover:border-white/20"
                 }`}
@@ -160,12 +184,13 @@ export default function PricingSection() {
                 {/* Card CTA */}
                 <div className="mt-10 pt-4">
                   <a
-                    href={getPlanWhatsAppUrl(plan, addons.filter((a) => selectedAddonIds.includes(a.id)))}
+                    href={getPlanWhatsAppUrl(plan, selectedAddonsList)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
                     aria-label={`Enquire about ${plan.name} on WhatsApp`}
                     className={`inline-flex items-center justify-center w-full rounded-2xl py-3.5 text-xs font-bold tracking-[0.2em] uppercase transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-black ${
-                      isPopular
+                      isPopular || isSelected
                         ? "bg-accent text-black shadow-glow hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(214,255,62,0.5)]"
                         : "border border-white/20 bg-white/5 text-white hover:border-accent hover:text-accent hover:bg-white/10"
                     }`}

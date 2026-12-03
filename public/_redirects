@@ -1,2 +1,6 @@
+# Redirect consolidated membership route to homepage membership section
+/membership     /#membership   301!
+/membership/*   /#membership   301!
+
 # SPA routing fallback for Netlify, Cloudflare Pages, and compatible static hosts
 /*    /index.html   200

@@ -6,7 +6,6 @@ import { GymDataProvider } from "./context/GymDataContext";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
-import MembershipPage from "./pages/MembershipPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import PaymentSuccessPage from "./pages/PaymentSuccessPage";
 
@@ -35,7 +34,7 @@ import AdminTrainers from "./pages/admin/AdminTrainers";
 
 // Launch configuration: Member portal, registration, and checkout are temporarily disabled for initial public launch.
 // When PORTAL_ENABLED is false, visitors navigating directly to portal, checkout, or auth routes are safely redirected to the homepage.
-// All files and imports are fully preserved for future implementation.
+// All portal files and imports remain preserved for future implementation.
 const PORTAL_ENABLED = false;
 
 export default function App() {
@@ -44,9 +43,12 @@ export default function App() {
       <AuthProvider>
         <GymDataProvider>
           <Routes>
-            {/* Public Landing & Membership Flow */}
+            {/* Public Single-Page Website */}
             <Route path="/" element={<LandingPage />} />
-            <Route path="/membership" element={<MembershipPage />} />
+
+            {/* Redirect consolidated /membership route to homepage membership section */}
+            <Route path="/membership" element={<Navigate to="/#membership" replace />} />
+            <Route path="/membership/*" element={<Navigate to="/#membership" replace />} />
 
             {/* Launch Configuration: Portal, Checkout & Auth Routes */}
             {PORTAL_ENABLED ? (

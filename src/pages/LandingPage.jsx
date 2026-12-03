@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { usePageSEO } from "../utils/usePageSEO";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
@@ -12,6 +14,8 @@ import Footer from "../components/Footer";
 import WhatsAppFloatingButton from "../components/ui/WhatsAppFloatingButton";
 
 export default function LandingPage() {
+  const location = useLocation();
+
   usePageSEO({
     title: "Mohan Gym Chennimalai | Fitness, Strength & Personal Training",
     description: "Join Mohan Gym in Chennimalai, Tamil Nadu. Explore strength training, fitness programs, coaching and membership plans. Contact us on WhatsApp.",
@@ -21,6 +25,18 @@ export default function LandingPage() {
     ogDescription: "Join Mohan Gym in Chennimalai, Tamil Nadu. Explore strength training, fitness programs, coaching and membership plans. Contact us on WhatsApp.",
     ogImage: "https://mohangym.netlify.app/logo.png"
   });
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const scrollToTarget = () => {
+      const target = document.querySelector(location.hash);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+    const timer = setTimeout(scrollToTarget, 80);
+    return () => clearTimeout(timer);
+  }, [location.hash]);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-canvas font-body text-white antialiased selection:bg-accent selection:text-black">

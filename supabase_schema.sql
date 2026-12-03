@@ -179,8 +179,8 @@ CREATE POLICY "Admins manage diets" ON public.diet_plans FOR ALL USING (public.i
 -- Initial Seed Data
 INSERT INTO public.membership_plans (name, price, duration, duration_months, description, features, popular, active) VALUES
 ('Basic Plan', 799, '3 Months', 3, 'Essential access for focused training and workout charts.', ARRAY['Full Gym Floor Access', 'Strength & Free Weight Area', 'Workout Chart Included', 'Standard Equipment Access'], false, true),
-('Premium Plan', 1499, '6 Months', 6, 'Our most popular comprehensive fitness and diet coaching regimen.', ARRAY['Full Gym Floor Access', 'Cardio & Free Weight Training', 'Custom Diet Chart Included', '1 Free Trainer Consultation', 'Progress & Form Guidance'], true, true),
-('Platinum Plan', 2799, '1 Year', 12, 'The ultimate elite performance membership with all charts and VIP perks.', ARRAY['Full Gym Floor Access', 'Workout + Diet Chart Included', '2 Personal Training Sessions', 'Priority Training Slot Guidance', 'Continuous Form & Routine Reviews'], false, true)
+('Premium Plan', 1499, '6 Months', 6, 'Our most popular comprehensive fitness and diet coaching regimen.', ARRAY['Full Gym Floor Access', 'Cardio & Free Weight Training', 'Custom Diet Chart Included', '1 Trainer Consultation', 'Progress & Form Guidance'], true, true),
+('Platinum Plan', 2799, '1 Year', 12, 'The ultimate elite performance membership with all charts and VIP perks.', ARRAY['Full Gym Floor Access', 'Workout + Diet Chart Included', '2 Personal Training Sessions', 'Continuous Form & Routine Reviews'], false, true)
 ON CONFLICT DO NOTHING;
 
 INSERT INTO public.addons (name, price, description, active) VALUES

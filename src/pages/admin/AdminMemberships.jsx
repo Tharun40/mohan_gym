@@ -14,7 +14,7 @@ export default function AdminMemberships() {
     duration: "3 Months",
     durationMonths: 3,
     description: "",
-    features: "Full Gym Floor Access\nLocker Room & Showers\nWorkout Chart Included",
+    features: "Full Gym Floor Access\nStrength & Free Weight Area\nWorkout Chart Included",
     popular: false,
     active: true
   });
@@ -27,7 +27,7 @@ export default function AdminMemberships() {
       duration: "3 Months",
       durationMonths: 3,
       description: "",
-      features: "Full Gym Floor Access\nLocker Room & Showers\nWorkout Chart Included",
+      features: "Full Gym Floor Access\nStrength & Free Weight Area\nWorkout Chart Included",
       popular: false,
       active: true
     });

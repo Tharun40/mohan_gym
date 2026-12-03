@@ -3,7 +3,6 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronRight } from "lucide-react";
 import logo from "../assets/logo.png";
-import { getWhatsAppUrl, GENERAL_ENQUIRY_MESSAGE } from "../utils/whatsapp";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -23,6 +22,7 @@ export default function Navbar() {
   const handleNavClick = (e, href) => {
     setMobileMenuOpen(false);
     if (location.pathname !== "/") {
+      e.preventDefault();
       navigate("/" + href);
       return;
     }
@@ -46,7 +46,7 @@ export default function Navbar() {
           <Link to="/" className="group flex items-center gap-3">
             <img
               src={logo}
-              alt="Mohan Gym logo"
+              alt="Mohan Gym Chennimalai logo"
               className="h-10 w-10 rounded-full border border-white/20 object-cover transition-transform duration-300 group-hover:scale-[1.05] sm:h-11 sm:w-11"
             />
             <div className="flex flex-col justify-center leading-none">
@@ -73,12 +73,11 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Desktop Right CTA - Single Primary JOIN NOW CTA */}
+          {/* Desktop Right CTA - Scrolls to Membership Section */}
           <div className="hidden items-center gap-3 sm:flex">
             <a
-              href={getWhatsAppUrl(GENERAL_ENQUIRY_MESSAGE)}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#membership"
+              onClick={(e) => handleNavClick(e, "#membership")}
               className="inline-flex items-center justify-center rounded-full border border-accent bg-accent px-5 py-2.5 text-[11px] font-bold tracking-[0.2em] text-black shadow-glow transition duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(214,255,62,0.4)] focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-black"
             >
               JOIN NOW
@@ -123,10 +122,8 @@ export default function Navbar() {
 
               <div className="pt-2 flex flex-col gap-2.5">
                 <a
-                  href={getWhatsAppUrl(GENERAL_ENQUIRY_MESSAGE)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
+                  href="#membership"
+                  onClick={(e) => handleNavClick(e, "#membership")}
                   className="flex w-full items-center justify-center rounded-xl bg-accent py-3 text-xs font-bold tracking-widest text-black shadow-glow focus:outline-none focus:ring-2 focus:ring-accent"
                 >
                   JOIN NOW

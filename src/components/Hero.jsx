@@ -177,7 +177,7 @@ export default function Hero() {
             >
               <motion.img
                 src={bodyImg}
-                alt="Mohan Gym Chennimalai — Strength training, physique conditioning, and fitness athlete showcase"
+                alt="Strength training and fitness coaching at Mohan Gym in Chennimalai"
                 fetchPriority="high"
                 decoding="async"
                 width="672"

@@ -78,7 +78,7 @@ export default function Features() {
               <div className="absolute inset-x-[22%] top-14 h-32 rounded-full bg-accent/[0.10] blur-[70px]" />
               <img
                 src={imageUrl}
-                alt="Bodybuilding athlete training at Mohan Gym Chennimalai"
+                alt="Strength and weight training session at Mohan Gym, Chennimalai"
                 loading="lazy"
                 decoding="async"
                 className="relative z-10 h-[46rem] w-full rounded-[2.2rem] object-cover grayscale contrast-[1.22] brightness-[0.84] shadow-[0_36px_100px_rgba(0,0,0,0.5)]"

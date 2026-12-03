@@ -37,7 +37,7 @@ function TrainerCard({ trainer, index }) {
           <>
             <img
               src={imageSrc}
-              alt={`${trainer.name} — ${roleTitle} at Mohan Gym`}
+              alt={`${trainer.name} — ${roleTitle} at Mohan Gym Chennimalai`}
               loading="lazy"
               decoding="async"
               onError={() => setImgError(true)}

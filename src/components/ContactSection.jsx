@@ -62,10 +62,12 @@ export default function ContactSection() {
                     Mohan Gym
                   </p>
                   <p className="mt-0.5 text-sm text-white/70 leading-relaxed">
-                    Ingur–Chennimalai Road, near Bajaj Showroom, Chennimalai, Tamil Nadu
+                    Chennimalai SAI CSR Complex,<br />
+                    133/5, Kizhakku Pudhu Veethi,<br />
+                    Chennimalai – 638051, Tamil Nadu, India
                   </p>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Mohan+Gym+Ingur+Chennimalai+Road+near+Bajaj+Showroom+Chennimalai+Tamil+Nadu"
+                    href="https://www.google.com/maps/search/?api=1&query=Mohan+Gym+Chennimalai+SAI+CSR+Complex+133%2F5+Kizhakku+Pudhu+Veethi+Chennimalai+638051+Tamil+Nadu+India"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"

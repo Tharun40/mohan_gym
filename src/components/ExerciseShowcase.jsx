@@ -36,12 +36,12 @@ export default function ExerciseShowcase() {
               your training intentional and visually elevated.
             </p>
             <div className="mt-10">
-              <Link
-                to="/membership"
+              <a
+                href="#membership"
                 className="inline-flex items-center justify-center rounded-full border border-accent/90 bg-accent px-8 py-3.5 text-[12px] font-bold tracking-[0.22em] text-black shadow-glow transition duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(214,255,62,0.4)]"
               >
                 Get Started
-              </Link>
+              </a>
             </div>
           </motion.div>
 
